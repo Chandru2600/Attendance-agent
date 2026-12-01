@@ -1,0 +1,219 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  collegeId    String    @unique
+  phoneNumber  String?
+  parentPhone  String?
+  passwordHash String
+  role         String    // TEACHER, STUDENT, ADMIN
+  department   String
+  semester     Int?
+  section      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  studentProfile Student?
+  teacherProfile Teacher?
+}
+
+model Student {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  rollNumber String   @unique
+  department String
+  semester   Int
+  section    String
+  createdAt  DateTime @default(now())
+
+  user                 User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enrollments          ClassEnrollment[]
+  subjectEnrollments   StudentSubjectEnrollment[]
+  faceProfile          FaceProfile?
+  attendanceRecords    AttendanceRecord[]
+  verificationAttempts VerificationAttempt[]
+  notificationLogs     NotificationLog[]
+}
+
+model Teacher {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  department  String
+  designation String   @default("Assistant Professor")
+  createdAt   DateTime @default(now())
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attendanceSessions AttendanceSession[]
+}
+
+model Semester {
+  id           String   @id @default(uuid())
+  name         String   // e.g. "Fall 2026 - Semester 5"
+  academicYear String   // e.g. "2026-2027"
+  startDate    DateTime
+  endDate      DateTime
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  classes           Class[]
+  subjects          Subject[]
+  attendanceRecords AttendanceRecord[]
+}
+
+model Class {
+  id         String   @id @default(uuid())
+  name       String   // e.g. "3rd Year CSE"
+  department String
+  semesterId String
+  section    String   // e.g. "A"
+  createdAt  DateTime @default(now())
+
+  semester           Semester            @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  enrollments        ClassEnrollment[]
+  attendanceSessions AttendanceSession[]
+  attendanceRecords  AttendanceRecord[]
+}
+
+model Subject {
+  id             String   @id @default(uuid())
+  code           String   // e.g. "22UAIE721"
+  name           String   // e.g. "Applied AI"
+  department     String
+  semesterId     String
+  semesterNumber Int      @default(7)
+  createdAt      DateTime @default(now())
+
+  semester           Semester                   @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  attendanceSessions AttendanceSession[]
+  attendanceRecords  AttendanceRecord[]
+  studentEnrollments StudentSubjectEnrollment[]
+}
+
+model StudentSubjectEnrollment {
+  id         String   @id @default(uuid())
+  studentId  String
+  subjectId  String
+  enrolledAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, subjectId])
+}
+
+model ClassEnrollment {
+  id        String   @id @default(uuid())
+  studentId String
+  classId   String
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, classId])
+}
+
+model FaceProfile {
+  id             String   @id @default(uuid())
+  studentId      String   @unique
+  embedding      String   // JSON string of array floats e.g. [0.123, ...]
+  registeredAt   DateTime @default(now())
+  qualityScore   Float    @default(0.95)
+  isVerified     Boolean  @default(true)
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model AttendanceSession {
+  id            String   @id @default(uuid())
+  teacherId     String
+  classId       String
+  subjectId     String
+  section       String
+  startTime     DateTime
+  endTime       DateTime
+  latitude      Float
+  longitude     Float
+  allowedRadius Float    // In meters
+  status        String   // ACTIVE, COMPLETED, CANCELLED
+  ultrasonicToken String? // Frequency index / dynamic acoustic challenge
+  createdAt     DateTime @default(now())
+
+  teacher              Teacher               @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  class                Class                 @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject              Subject               @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  attendanceRecords    AttendanceRecord[]
+  verificationAttempts VerificationAttempt[]
+}
+
+model AttendanceRecord {
+  id                 String   @id @default(uuid())
+  studentId          String
+  sessionId          String
+  subjectId          String
+  classId            String
+  semesterId         String
+  date               DateTime @default(now())
+  checkInTime        DateTime @default(now())
+  status             String   // PRESENT, ABSENT, PENDING
+  gpsVerified        Boolean
+  gpsDistance        Float
+  faceVerified       Boolean
+  faceSimilarity     Float
+  livenessVerified   Boolean
+  audioVerified      Boolean  @default(false)
+  teacherApproved    Boolean  @default(false)
+  verificationStatus String   // VERIFIED, REJECTED, PENDING
+  createdAt          DateTime @default(now())
+
+  student Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  session AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  subject Subject           @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  class   Class             @relation(fields: [classId], references: [id], onDelete: Cascade)
+  semester Semester         @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, sessionId])
+}
+
+model VerificationAttempt {
+  id               String   @id @default(uuid())
+  studentId        String
+  sessionId        String
+  attemptTime      DateTime @default(now())
+  gpsVerified      Boolean
+  gpsDistance      Float
+  faceVerified     Boolean
+  faceSimilarity   Float
+  livenessVerified Boolean
+  audioVerified    Boolean? @default(false)
+  finalStatus      String   // VERIFIED, REJECTED, PENDING
+  failureReason    String?  // OUTSIDE_RADIUS, FACE_MISMATCH, LIVENESS_FAILED, SESSION_EXPIRED, DUPLICATE_ATTENDANCE, ACOUSTIC_MISSED
+  createdAt        DateTime @default(now())
+
+  student Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  session AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model NotificationLog {
+  id        String   @id @default(uuid())
+  studentId String
+  recipient String
+  channel   String   // WHATSAPP, EMAIL, SMS
+  type      String   // DEFAULTER_CRITICAL, DEFAULTER_WARNING, ATTENDANCE_CONFIRMED, PROXY_ALERT
+  subject   String
+  message   String
+  status    String   // SENT, DELIVERED, FAILED
+  sentAt    DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+

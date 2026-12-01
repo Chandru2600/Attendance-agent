@@ -1,0 +1,13 @@
+{
+  "name": "autonomous-attendance-agent-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AUTONOMOUS ATTENDANCE AGENT • SMART • SECURE • RELIABLE",
+  "scripts": {
+    "start": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "db:seed": "npm --prefix backend run prisma:seed",
+    "test": "npm --prefix backend test"
+  }
+}
