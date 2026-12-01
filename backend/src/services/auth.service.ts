@@ -250,14 +250,9 @@ export class AuthService {
     const user = await prisma.user.findFirst({
       where: {
         OR: [
-          { email: search },
-          { email: search.toLowerCase() },
-          { collegeId: search },
-          { collegeId: search.toUpperCase() },
-          { collegeId: search.toLowerCase() },
-          { studentProfile: { rollNumber: search } },
-          { studentProfile: { rollNumber: search.toUpperCase() } },
-          { studentProfile: { rollNumber: search.toLowerCase() } },
+          { email: { equals: search, mode: 'insensitive' } },
+          { collegeId: { equals: search, mode: 'insensitive' } },
+          { studentProfile: { rollNumber: { equals: search, mode: 'insensitive' } } },
         ],
       },
       include: {
@@ -267,12 +262,12 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new Error('Invalid USN/email or password.');
+      throw new Error('No account found with this USN, Faculty ID, or Email. Please register first.');
     }
 
     const isMatch = await bcrypt.compare(data.password, user.passwordHash);
     if (!isMatch) {
-      throw new Error('Invalid USN/email or password.');
+      throw new Error('Incorrect password. Please check your password or use Reset Password.');
     }
 
     const token = this.generateToken(user);

@@ -3,8 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { UserCheck, Lock, User as UserIcon, Hash, GraduationCap, BookOpen, Award, Briefcase, Building2, Layers, Copy, Check, CheckCircle2 } from 'lucide-react';
 import { api } from '../services/api';
-import { FlowFieldCanvas } from '../components/3d/FlowFieldCanvas';
-import { Tilt3DCard } from '../components/3d/Tilt3DCard';
 import { SDMCET_DEPARTMENTS, findDepartmentConfig, inferDepartmentFromUSN } from '../config/departments';
 
 export const RegisterPage: React.FC = () => {
@@ -120,12 +118,8 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[85vh] flex items-center justify-center p-3.5 sm:p-4 overflow-hidden">
-      <FlowFieldCanvas particleCount={85} color="#4f46e5" showRadarScan={false} />
-      <Tilt3DCard
-        className="w-full max-w-md glass-panel rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/[0.08] shadow-2xl relative z-10"
-        glowColor="rgba(99, 102, 241, 0.25)"
-      >
+    <div className="min-h-[85vh] flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#111622] rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl">
         {/* Header */}
         <div className="text-center mb-6">
           <img
@@ -419,7 +413,7 @@ export const RegisterPage: React.FC = () => {
         </p>
         </>
         )}
-      </Tilt3DCard>
+      </div>
     </div>
   );
 };

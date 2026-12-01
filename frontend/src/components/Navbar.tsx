@@ -62,15 +62,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAgent, onOpenProfile }) =>
               />
               <div>
                 <div className="flex items-center space-x-1.5">
-                  <span className="font-extrabold text-sm sm:text-base tracking-tight text-white font-sans">
-                    Attend<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">AI</span>
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded text-[8px] sm:text-[9px] font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-                    v2.0
+                  <span className="font-bold text-sm sm:text-base tracking-tight text-white font-sans">
+                    AttendAI
                   </span>
                 </div>
-                <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium tracking-normal block leading-tight">
-                  Autonomous Verification
+                <span className="text-[10px] text-slate-400 font-medium block leading-tight">
+                  SDMCET Portal
                 </span>
               </div>
             </Link>

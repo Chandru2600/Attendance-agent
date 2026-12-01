@@ -26,11 +26,9 @@ import { useAuth } from '../contexts/AuthContext';
 import { BiometricHologram3D } from '../components/3d/BiometricHologram3D';
 import { GeofenceGlobe3D } from '../components/3d/GeofenceGlobe3D';
 import { AcousticWaveform3D } from '../components/3d/AcousticWaveform3D';
-import { FlowFieldCanvas } from '../components/3d/FlowFieldCanvas';
-import { Tilt3DCard } from '../components/3d/Tilt3DCard';
 
 export const LandingPage: React.FC = () => {
-  const { user, login } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // Active 3D Visualizer Tab
@@ -73,49 +71,45 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#070b14] text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white overflow-hidden">
-      {/* 3D Flow Field Background Canvas */}
-      <FlowFieldCanvas particleCount={110} color="#6366f1" showRadarScan={true} />
-
+    <div className="min-h-screen bg-[#0a0f1c] text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       {/* Hero Section */}
-      <section className="relative pt-12 sm:pt-16 pb-16 sm:pb-24 z-10">
+      <section className="pt-12 sm:pt-16 pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Column: Headlines & Controls */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Badge */}
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wide shadow-sm shadow-cyan-500/10 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                <span>Autonomous Attendance Agent v2.0 • Zero-Trust Engine</span>
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-300 text-xs font-medium">
+                <span>SDMCET Institutional Attendance Portal</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                Deterministic Proof of{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400 block sm:inline">
-                  Physical Classroom Presence.
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+                Verified Classroom{' '}
+                <span className="text-indigo-400 block sm:inline">
+                  Attendance Management.
                 </span>
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
-                Eliminate proxies and buddy punching. Combines real 128-D facial vector biometrics, high-accuracy satellite GPS geofencing, and inaudible 18 kHz room acoustic beacons.
+              <p className="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
+                Multi-factor classroom attendance using face verification, campus GPS geofencing, and room acoustic confirmation.
               </p>
 
               {/* Primary Portal Actions */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
                 <button
                   onClick={() => navigate('/login')}
-                  className="px-5 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 font-semibold text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02] transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer border border-white/[0.15]"
+                  className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-white transition flex items-center justify-center space-x-2 text-xs cursor-pointer"
                 >
-                  <ShieldCheck className="w-4 h-4 text-cyan-300" />
+                  <ShieldCheck className="w-4 h-4" />
                   <span>Sign In to Portal</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
                 <button
                   onClick={() => navigate('/register')}
-                  className="px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] hover:border-cyan-500/40 font-semibold text-white transition-all flex items-center justify-center space-x-2 text-xs cursor-pointer backdrop-blur-md"
+                  className="px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 font-semibold text-white transition flex items-center justify-center space-x-2 text-xs cursor-pointer"
                 >
                   <UserCheck className="w-4 h-4 text-emerald-400" />
                   <span>Create Account</span>
@@ -124,32 +118,28 @@ export const LandingPage: React.FC = () => {
 
               {/* Live Metric Pills */}
               <div className="grid grid-cols-3 gap-2.5 pt-4 max-w-lg mx-auto lg:mx-0">
-                <div className="bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl backdrop-blur-sm text-center lg:text-left">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Identity Layer</span>
-                  <span className="text-sm font-bold text-cyan-400 font-mono">128-D Vector</span>
+                <div className="bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl text-center lg:text-left">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Identity</span>
+                  <span className="text-sm font-semibold text-white">Face Match</span>
                 </div>
-                <div className="bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl backdrop-blur-sm text-center lg:text-left">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Spatial Layer</span>
-                  <span className="text-sm font-bold text-emerald-400 font-mono">&le; 20m Geofence</span>
+                <div className="bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl text-center lg:text-left">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Location</span>
+                  <span className="text-sm font-semibold text-white">Campus GPS</span>
                 </div>
-                <div className="bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl backdrop-blur-sm text-center lg:text-left">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Room Layer</span>
-                  <span className="text-sm font-bold text-purple-400 font-mono">17.5-18.2 kHz</span>
+                <div className="bg-white/[0.03] border border-white/[0.08] p-3 rounded-xl text-center lg:text-left">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Room</span>
+                  <span className="text-sm font-semibold text-white">18 kHz Beacon</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive 3D Holographic Cockpit */}
+            {/* Right Column: Interactive 3D Viewport */}
             <div className="lg:col-span-5">
-              <Tilt3DCard
-                className="bg-slate-900/70 border border-cyan-500/30 rounded-3xl p-5 shadow-2xl backdrop-blur-xl"
-                glowColor="rgba(6, 182, 212, 0.3)"
-              >
+              <div className="bg-[#111622] border border-white/10 rounded-2xl p-5 shadow-xl">
                 {/* 3D Viewport Header & Selector Tabs */}
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
                   <div className="flex items-center space-x-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                    <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">3D Verification Engine</span>
+                    <span className="text-xs font-semibold text-slate-200">Verification Preview</span>
                   </div>
                   <div className="flex items-center space-x-1 bg-black/40 p-1 rounded-xl border border-white/[0.08]">
                     <button
@@ -259,75 +249,60 @@ export const LandingPage: React.FC = () => {
                     </div>
                   )}
                 </div>
-              </Tilt3DCard>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3-Layer Zero-Trust Deep-Dive Section */}
-      <section className="py-16 sm:py-24 relative z-10 border-t border-white/[0.06] bg-black/30">
+      {/* 3-Layer Verification Section */}
+      <section className="py-16 sm:py-20 border-t border-white/[0.06] bg-[#080c17]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest block mb-2 font-semibold">
-              Zero-Trust Architecture
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Why Single-Factor Attendance Fails.
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Three-Factor Verification
             </h2>
-            <p className="text-sm sm:text-base text-slate-400 mt-3">
-              QR codes can be screenshotted. RFID cards can be passed to friends. Bluetooth drifts through windows. AttendAI requires simultaneous mathematical proof across 3 physical domains.
+            <p className="text-sm text-slate-400 mt-2">
+              Identity, campus location, and classroom presence verified together.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Layer 1: Face Biometrics */}
-            <Tilt3DCard className="glass-card p-6 rounded-2xl border border-white/[0.08]" glowColor="rgba(6, 182, 212, 0.25)">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-5 border border-cyan-500/20">
-                <Camera className="w-6 h-6" />
+            <div className="bg-[#111622] p-6 rounded-2xl border border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4 border border-cyan-500/20">
+                <Camera className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider block font-semibold">Layer 1: Identity</span>
-              <h3 className="text-lg font-bold text-white mt-1 mb-2">128-D Facial Landmark Vector</h3>
+              <span className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider block font-semibold">Layer 1 · Identity</span>
+              <h3 className="text-base font-bold text-white mt-1 mb-2">128-D Face Recognition</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Extracts invariant facial bone topology in-browser via WebGL. Compares live frames with stored embeddings using Cosine Similarity (&ge; 70%). Active EAR blink and screen chromatic reflection prevent 2D photo and screen replay spoofs.
+                Extracts facial descriptors in-browser and checks cosine similarity with blink and chromatic flash liveness.
               </p>
-              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Anti-Spoof: Active Liveness</span>
-                <span className="text-cyan-400 font-semibold">&lt; 0.001% FAR</span>
-              </div>
-            </Tilt3DCard>
+            </div>
 
             {/* Layer 2: GPS Geofence */}
-            <Tilt3DCard className="glass-card p-6 rounded-2xl border border-white/[0.08]" glowColor="rgba(16, 185, 129, 0.25)">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-5 border border-emerald-500/20">
-                <MapPin className="w-6 h-6" />
+            <div className="bg-[#111622] p-6 rounded-2xl border border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 border border-emerald-500/20">
+                <MapPin className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block font-semibold">Layer 2: Campus</span>
-              <h3 className="text-lg font-bold text-white mt-1 mb-2">Progressive Geofence Disc</h3>
+              <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block font-semibold">Layer 2 · Campus</span>
+              <h3 className="text-base font-bold text-white mt-1 mb-2">GPS Geofencing</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Dynamic GPS watchPosition multi-sampling filters satellite drift and locks within the instructor's designated lecture hall radius. Calculates deterministic Haversine distance with uncertainty disc analysis.
+                Multi-sample geolocation lock using Haversine distance against the instructor's classroom radius.
               </p>
-              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Tolerance: 15 - 50m</span>
-                <span className="text-emerald-400 font-semibold">Haversine Lock</span>
-              </div>
-            </Tilt3DCard>
+            </div>
 
             {/* Layer 3: Acoustic Beacon */}
-            <Tilt3DCard className="glass-card p-6 rounded-2xl border border-white/[0.08]" glowColor="rgba(168, 85, 247, 0.25)">
-              <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-5 border border-purple-500/20">
-                <Volume2 className="w-6 h-6" />
+            <div className="bg-[#111622] p-6 rounded-2xl border border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 border border-indigo-500/20">
+                <Volume2 className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-mono text-purple-400 uppercase tracking-wider block font-semibold">Layer 3: Lecture Room</span>
-              <h3 className="text-lg font-bold text-white mt-1 mb-2">Ultrasonic Acoustic Carrier</h3>
+              <span className="text-[11px] font-mono text-indigo-400 uppercase tracking-wider block font-semibold">Layer 3 · Room</span>
+              <h3 className="text-base font-bold text-white mt-1 mb-2">Ultrasonic Beacon</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Teacher's laptop synthesizes an inaudible ultrasonic tone between 17,200 Hz and 18,200 Hz. Because high-frequency sound cannot penetrate classroom concrete walls or transmit across WhatsApp/Discord calls, physical room presence is mathematically certain.
+                Session-bound 17.2–18.2 kHz audio tone contained by classroom walls and filtered out by VoIP calls.
               </p>
-              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Physics: Wall-Blocked</span>
-                <span className="text-purple-400 font-semibold">VoIP Immune</span>
-              </div>
-            </Tilt3DCard>
+            </div>
           </div>
         </div>
       </section>
