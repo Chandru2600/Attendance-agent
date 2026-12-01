@@ -163,7 +163,7 @@ export class AIAgentService {
       }
 
       const genAI = new GoogleGenerativeAI(apiKey);
-      const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+      const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
       const systemInstruction =
         `You are the Autonomous Attendance Agent AI Assistant for an educational institution.\n` +
