@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { ShieldCheck, Lock, Hash, Eye, EyeOff, KeyRound, User as UserIcon } from 'lucide-react';
 import { api } from '../services/api';
+import { FlowFieldCanvas } from '../components/3d/FlowFieldCanvas';
 
 export const LoginPage: React.FC = () => {
   const [emailOrCollegeId, setEmailOrCollegeId] = useState('');
@@ -67,8 +68,9 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#111622] rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl">
+    <div className="relative min-h-[85vh] flex items-center justify-center p-4 overflow-hidden">
+      <FlowFieldCanvas particleCount={85} color="#4f46e5" showRadarScan={false} />
+      <div className="w-full max-w-md bg-[#111622]/90 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl relative z-10">
         <div className="text-center mb-6 sm:mb-8">
           <img
             src="/logo.png"

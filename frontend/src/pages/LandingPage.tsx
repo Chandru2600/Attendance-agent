@@ -26,6 +26,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { BiometricHologram3D } from '../components/3d/BiometricHologram3D';
 import { GeofenceGlobe3D } from '../components/3d/GeofenceGlobe3D';
 import { AcousticWaveform3D } from '../components/3d/AcousticWaveform3D';
+import { FlowFieldCanvas } from '../components/3d/FlowFieldCanvas';
 
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
@@ -71,9 +72,10 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0f1c] text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="relative min-h-screen bg-[#0a0f1c] text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white overflow-hidden">
+      <FlowFieldCanvas particleCount={110} color="#6366f1" showRadarScan={true} />
       {/* Hero Section */}
-      <section className="pt-12 sm:pt-16 pb-16 sm:pb-24">
+      <section className="relative z-10 pt-12 sm:pt-16 pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Column: Headlines & Controls */}
@@ -256,7 +258,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 3-Layer Verification Section */}
-      <section className="py-16 sm:py-20 border-t border-white/[0.06] bg-[#080c17]">
+      <section className="relative z-10 py-16 sm:py-20 border-t border-white/[0.06] bg-[#080c17]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
